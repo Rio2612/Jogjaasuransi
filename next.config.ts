@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
   // sehingga destination "/:path*" tetap membawa ?m=1 dan menyebabkan loop.
   async redirects() {
     return [
+      { source: "/sppa", destination: "/", permanent: true },
       { source: "/home", destination: "/", permanent: true },
       {
         source: "/asuransi-surety-bond/jaminan-pemeliharan",
@@ -46,12 +47,6 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
-  },
-
-  // Netlify: biner Chromium (pembuat PDF) harus ikut dibundel ke server function
-  serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
-  outputFileTracingIncludes: {
-    "/api/send-sppa": ["./node_modules/@sparticuz/chromium/bin/**"],
   },
 
   compress: true,

@@ -7,8 +7,8 @@ import { PENAWARAN, resolvePenawaran, typeLabel } from "@/lib/penawaran";
 
 const BASE_URL = "https://asuransijogja.biz.id";
 
-// Halaman yang tidak boleh menampilkan tombol (admin, alur form SPPA, API).
-const HIDDEN_PREFIX = ["/admin", "/sppa", "/api"];
+// Halaman yang tidak boleh menampilkan tombol (admin, API).
+const HIDDEN_PREFIX = ["/admin", "/api"];
 
 const ACRONYM = new Set(["car", "ear", "tlo", "b3", "umkm", "diy", "ev", "pa", "bpjs"]);
 

@@ -34,7 +34,6 @@ export default function Footer() {
               { href: "/#faq", lbl: "FAQ Asuransi" },
               { href: "/tentang-kami", lbl: "Tentang Kami" },
               { href: "/#contact", lbl: "Konsultasi Gratis" },
-              { href: "/sppa", lbl: "Formulir SPPA" },
             ].map(l => (
               <li key={l.lbl}>
                 {l.href.startsWith("/")

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { KONTAK } from "@/lib/data";
 
 export default function Hero() {
   return (
@@ -33,13 +33,15 @@ export default function Hero() {
                 { label: "🛡️ Liability", produk: "liability" },
                 { label: "📋 Surety Bond", produk: "surety" },
               ].map(p => (
-                <Link
+                <a
                   key={p.produk}
-                  href={`/sppa?produk=${p.produk}`}
+                  href={`https://wa.me/${KONTAK.wa}?text=${encodeURIComponent(`Halo, saya ingin tanya asuransi ${p.produk}.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="bg-gold/8 border border-gold/15 text-white/80 text-xs font-medium py-2 px-2.5 rounded-lg text-center hover:bg-gold/18 hover:text-white transition-colors no-underline"
                 >
                   {p.label}
-                </Link>
+                </a>
               ))}
             </div>
             <div className="grid grid-cols-3 gap-2 pt-4 border-t border-gold/15">
