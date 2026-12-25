@@ -1,6 +1,6 @@
-import Link from "next/link";
+import { KONTAK } from "@/lib/data";
 
-// Map produk ID ke query param yang dikenali SPPAForm
+// Produk yang punya tombol CTA
 export type ProdukId =
   | "kendaraan"
   | "properti"
@@ -42,7 +42,7 @@ const VARIANT_CLS = {
 };
 
 /**
- * Tombol CTA yang mengarah ke /sppa?produk={id}
+ * Tombol CTA yang membuka WhatsApp dengan pesan sesuai produk
  * Gunakan di Hero, section produk, footer, dll.
  *
  * Contoh penggunaan:
@@ -57,8 +57,10 @@ export default function CTAPenawaran({
   className = "",
 }: CTAPenawaranProps) {
   return (
-    <Link
-      href={`/sppa?produk=${produk}`}
+    <a
+      href={`https://wa.me/${KONTAK.wa}?text=${encodeURIComponent(`Halo, saya ingin simulasi premi asuransi ${produk}.`)}`}
+      target="_blank"
+      rel="noopener noreferrer"
       className={[
         "inline-flex items-center font-bold no-underline transition-all duration-200",
         "hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0",
@@ -69,6 +71,6 @@ export default function CTAPenawaran({
     >
       <span>{ICON[produk]}</span>
       <span>{label}</span>
-    </Link>
+    </a>
   );
 }
