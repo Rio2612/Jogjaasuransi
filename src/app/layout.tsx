@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Syne, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import PenawaranFloating from "@/components/penawaran/PenawaranFloating";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
@@ -7,17 +7,17 @@ import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
 const BASE_URL = "https://asuransijogja.biz.id";
 
 // Heading font: Syne — dipakai di semua h1–h3, label section, nama brand
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+const syne = localFont({
+  src: "../fonts/syne-latin-wght-normal.woff2",
+  weight: "500 800",
   variable: "--font-heading",
   display: "swap",
 });
 
 // Body font: DM Sans — dipakai di semua teks konten, navigasi, footer
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const dmSans = localFont({
+  src: "../fonts/dm-sans-latin-wght-normal.woff2",
+  weight: "300 700",
   variable: "--font-body",
   display: "swap",
 });
