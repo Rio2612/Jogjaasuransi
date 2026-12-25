@@ -48,7 +48,7 @@ function getRedisUrl(): string {
   const url = process.env.REDIS_URL;
   if (!url) {
     throw new Error(
-      "REDIS_URL tidak di-set di environment variables. Pastikan integrasi Redis Cloud sudah di-connect ke project ini di Vercel (Storage tab), lalu redeploy."
+      "REDIS_URL tidak di-set di environment variables. Pastikan sudah diisi di Netlify (Environment variables), lalu deploy ulang."
     );
   }
   return url;
